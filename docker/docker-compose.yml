@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - NEXT_PUBLIC_PHONE_NUMBER=${NEXT_PUBLIC_PHONE_NUMBER}
+      - RAG_SERVICE_URL=${RAG_SERVICE_URL:-https://rag.kcube-consulting.com}
+      - RAG_API_KEY=${RAG_API_KEY}
+      - NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Optional: ngrok service for tunneling
+  # To use: docker-compose --profile tunnel up -d
+  # Make sure NGROK_AUTH_TOKEN and NGROK_DOMAIN are set in .env or environment
+  ngrok:
+    image: ngrok/ngrok:latest
+    command: >
+      http app:3000
+      --domain=${NGROK_DOMAIN:-growthrevenue-prod.grok.app}
+      --log=stdout
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTH_TOKEN}
+    ports:
+      - "4040:4040" # ngrok web interface
+    profiles:
+      - tunnel
+    depends_on:
+      - app
+    restart: unless-stopped
+

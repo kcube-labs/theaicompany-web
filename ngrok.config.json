@@ -1,0 +1,26 @@
+{
+  "accounts": {
+    "theaicompany007": {
+      "email": "theaicompany007@gmail.com",
+      "authtoken": "35hWIb0qQ1hFTb6coNwwVN2lwnw_2ANeLdD3x6mjkH2yRB7f1",
+      "api_key": "35avnZmBCnwZUnj3AtgacJasfqR_39z5DXFTTGEaiNBzP3xxP",
+      "api_key_id": "ak_35avnZmBCnwZUnj3AtgacJasfqR",
+      "user_id": "usr_35Wa4bVfzyZjpFVWKr5Yv5VesmO"
+    },
+    "kcube_consulting": {
+      "email": "kcube.consulting@gmail.com",
+      "authtoken": "2uwv69LUVLhzKWt8UntU8AxxRop_5UrHrpKSonv6aoXsiRyPa"
+    }
+  },
+  "active_account": "theaicompany007",
+  "domains": {
+    "dev": "revenuegrowth-dev.ngrok.app",
+    "prod": "growthrevenue-prod.grok.app"
+  },
+  "tunnel_url": "https://revenuegrowth-dev.ngrok.app",
+  "resend_webhook_id": "whsec_Myy0SOVKod2fwQK+yjCzeJbMvuJzy23x",
+  "webhook_endpoint": "/api/webhook/email-event",
+  "_legacy_keys_for_backward_compatibility": {
+    "ngrok_api_key": "35avnZmBCnwZUnj3AtgacJasfqR_39z5DXFTTGEaiNBzP3xxP"
+  }
+}
